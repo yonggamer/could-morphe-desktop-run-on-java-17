@@ -1,0 +1,9 @@
+[submodule "yonggamer/morphe-desktop"]
+	path = yonggamer/morphe-desktop
+	url = https://github.com/yonggamer/morphe-desktop.git
+[submodule "yonggamer/skiko"]
+	path = yonggamer/skiko
+	url = https://github.com/yonggamer/skiko.git
+[submodule "yonggamer/compose-multiplatform"]
+	path = yonggamer/compose-multiplatform
+	url = https://github.com/yonggamer/compose-multiplatform.git
