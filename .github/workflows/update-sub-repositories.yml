@@ -1,0 +1,40 @@
+name: Update sub-repositories
+
+on:
+  push:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-sub-repositories-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Update sub-repositories
+        run: ./scripts/update-sub-repositories.sh
+
+      - name: Commit and push updated submodule pointers
+        run: |
+          if git diff --cached --quiet; then
+            echo "No submodule pointer updates."
+            exit 0
+          fi
+          git commit -m "chore: update submodule pointers [skip ci]"
+          git push origin HEAD:"refs/heads/${GITHUB_REF_NAME}"
